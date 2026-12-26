@@ -1,0 +1,33 @@
+{
+  "username": "[USERNAME]",
+  "name": "YOURNAME",
+  "role": "Full stack developer who builds cinematic portfolio sites",
+  "location": "City, Country",
+  "photo": "profile/photo.jpg",
+  "photoCrop": null,
+  "photoTolerance": 38,
+  "about": [
+    { "message": "what you are building now", "date": "today" },
+    { "message": "what you are learning", "date": "this week" },
+    { "message": "something you shipped", "date": "last month" },
+    { "message": "when you started", "date": "2024" }
+  ],
+  "stack": ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Tailwind CSS", "Three.js", "GSAP",
+    "HTML5", "CSS", "PostgreSQL", "MongoDB", "Docker", "Git", "Figma", "Vercel"],
+  "projects": [
+    { "name": "project-one", "link": "https://github.com", "description": "One sentence about what this project does.", "language": "TypeScript", "tags": ["web", "portfolio"] },
+    { "name": "project-two", "link": "https://github.com", "description": "One sentence about what this project does.", "language": "JavaScript", "tags": ["animation", "svg"] },
+    { "name": "project-three", "link": "https://github.com", "description": "One sentence about what this project does.", "language": "CSS", "tags": ["design"] },
+    { "name": "project-four", "link": "https://github.com", "description": "One sentence about what this project does.", "language": "HTML", "tags": ["site", "landing"] }
+  ],
+  "links": {
+    "instagram": "https://instagram.com/yourname",
+    "github": "https://github.com/yourname",
+    "linkedin": "https://linkedin.com/in/yourname",
+    "email": "you@example.com"
+  },
+  "colors": {
+    "light": { "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A", "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"] },
+    "dark": { "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B", "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"] }
+  }
+}
