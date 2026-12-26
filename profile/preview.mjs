@@ -18,7 +18,7 @@ async function column(mode, bg, fg) {
 }
 const page = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profile preview</title>
 <style>body{margin:0;font:14px system-ui}section{padding:24px 16px}h2,section>div{max-width:846px;margin:0 auto}p{margin:0 0 16px}img{max-width:100%;vertical-align:top}</style>
-${await column('light', '#ffffff', '#1f2328')}${await column('dark', '#0d1117', '#f0f6fc')}`;
+${readme.includes('<picture>') || readme.includes('-light.svg') ? await column('light', '#ffffff', '#1f2328') : ''}${readme.includes('<picture>') || readme.includes('-dark.svg') ? await column('dark', '#0d1117', '#f0f6fc') : ''}`;
 
 await mkdir(new URL('profile/data/', root), { recursive: true });
 await writeFile(new URL('profile/data/preview.html', root), page);

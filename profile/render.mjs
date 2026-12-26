@@ -1,15 +1,14 @@
 // Draws every card (light and dark) into profile/cards/ and writes README.md
-import { readFile, writeFile, mkdir, rm, access } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import * as draw from './lib/cards.mjs';
+import { seeded } from './lib/seed.mjs';
 import { esc } from './lib/kit.mjs';
-import { photoGrid, placeholderGrid } from './lib/photo.mjs';
 
 const root = new URL('../', import.meta.url);
 const config = JSON.parse(await readFile(new URL('profile/config.json', root), 'utf8'));
 
 function sampleData() {
-  const rand = draw.seeded(42);
+  const rand = seeded(42);
   const days = Array.from({ length: 365 }, (_, i) => {
     const date = new Date(Date.UTC(2025, 11, 27) + i * 864e5).toISOString().slice(0, 10);
     const count = (i > 200 && i < 224) || rand() > 0.38 ? 1 + Math.floor(rand() ** 2 * 12) : 0;
@@ -29,52 +28,33 @@ if (data && !config.username.startsWith('[') && data.login.toLowerCase() !== con
 const sample = !data;
 data ??= sampleData();
 
-const photo = fileURLToPath(new URL(config.photo, root));
-let grid;
-if (await access(photo).then(() => true, () => false)) grid = await photoGrid(photo, config);
-else { console.log(`No photo at ${config.photo}, drawing a placeholder face.`); grid = placeholderGrid(); }
-
-const LINKS = [['instagram', 'Instagram'], ['github', 'GitHub'], ['linkedin', 'LinkedIn'], ['email', 'Email']];
-const cards = {
-  header: o => draw.header({ ...o, grid }),
-  about: draw.about, stack: draw.stack, stats: draw.stats, languages: draw.languages, streak: draw.streak,
-  'projects-heading': draw.projectsHeading,
-  ...Object.fromEntries(config.projects.slice(0, 4).map((p, i) => [`project-${i + 1}`, o => draw.project({ ...o, p })])),
-  ...Object.fromEntries(LINKS.map(([id, label]) => [`link-${id}`, o => draw.link({ ...o, id, label })])),
-  footer: draw.footer,
-};
-
 const out = new URL('profile/cards/', root);
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-const titles = {};
-for (const [name, fn] of Object.entries(cards)) {
-  for (const mode of ['light', 'dark']) {
-    const svg = await fn({ t: config.colors[mode], mode, config, data, sample });
-    titles[name] = svg.match(/<title>(.*?)<\/title>/s)[1];
-    await writeFile(new URL(`${name}-${mode}.svg`, out), svg);
-  }
+
+async function card(name, svg, width, href) {
+  await writeFile(new URL(`${name}-dark.svg`, out), svg);
+  const alt = svg.match(/<title>(.*?)<\/title>/s)[1];
+  const img = `<img src="profile/cards/${name}-dark.svg" width="${width}" alt="${alt}">`;
+  return href ? `<a href="${esc(href)}">${img}</a>` : img;
 }
+const row = items => `<p align="center">\n${items.join('\n')}\n</p>`;
 
-// titles are already escaped for XML, which is also safe in an HTML attribute
-const picture = (name, width, href) => {
-  const alt = titles[name] + (sample && ['stats', 'languages', 'streak'].includes(name) ? ' (sample data)' : '');
-  const pic = `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><img src="profile/cards/${name}-light.svg" width="${width}" alt="${alt}"></picture>`;
-  return href ? `<a href="${esc(href)}">${pic}</a>` : pic;
-};
-const row = (...items) => `<p align="center">\n${items.join('\n')}\n</p>`;
-const [p1, p2, p3, p4] = config.projects.map((p, i) => picture(`project-${i + 1}`, '49%', p.link));
-
-await writeFile(new URL('README.md', root), [
-  row(picture('header', '100%')),
-  row(picture('about', '100%')),
-  row(picture('stack', '100%')),
-  row(picture('stats', '49%'), picture('languages', '49%')),
-  row(picture('streak', '100%')),
-  row(picture('projects-heading', '100%')),
-  row(...[p1, p2].filter(Boolean)),
-  ...(p3 ? [row(...[p3, p4].filter(Boolean))] : []),
-  row(...LINKS.map(([id]) => picture(`link-${id}`, '23%', id === 'email' ? `mailto:${config.links.email}` : config.links[id]))),
-  row(picture('footer', '100%')),
-].join('\n\n') + '\n');
-console.log(`Rendered ${Object.keys(cards).length} cards x 2${sample ? ' with sample data' : ''}.`);
+const rows = [row([await card('hero', await draw.hero(config), '100%')])];
+rows.push(row([await card('stack', await draw.stack(config), '100%')]));
+const full = async (name, svg) => rows.push(row([await card(name, svg, '100%')]));
+await full('journey', await draw.journey(config));
+await full('trophies', await draw.trophies(data, sample));
+if (config.awards?.length) await full('awards', await draw.awards(config));
+rows.push(row([await card('activity', await draw.activity(data, sample), '100%')]));
+const buttons = [];
+for (const [id, label] of [['tiktok', 'TikTok'], ['facebook', 'Facebook'], ['gmail', 'Gmail'], ['instagram', 'Instagram']]) {
+  const value = config.links?.[id];
+  // Instagram is shown even before its link is filled in; other empty buttons are left out.
+  if (!value && id !== 'instagram') continue;
+  const href = value && (id === 'gmail' ? `mailto:${value}` : value);
+  buttons.push(await card(`link-${id}`, await draw.social(id, label), '23%', href));
+}
+rows.push(row(buttons));
+await writeFile(new URL('README.md', root), rows.join('\n\n') + '\n');
+console.log(`Rendered ${rows.join('').match(/<img/g).length} cards${sample ? ' with sample data' : ''}.`);

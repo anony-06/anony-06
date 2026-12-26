@@ -1,45 +1,26 @@
+
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="YOURNAME. Full stack developer who builds cinematic portfolio sites. City, Country"></picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
+    <img src="profile/cards/stats-light.svg" width="49%" alt="GitHub Statistics">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
+    <img src="profile/cards/languages-light.svg" width="49%" alt="Top Languages">
+  </picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About: what you are building now (today); what you are learning (this week); something you shipped (last month); when you started (2024)"></picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
+    <img src="profile/cards/streak-light.svg" width="100%" alt="GitHub Contribution Streak">
+  </picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: JavaScript, TypeScript, React, Next.js, Node.js, Tailwind CSS, Three.js, GSAP, HTML5, CSS, PostgreSQL, MongoDB, Docker, Git, Figma, Vercel"></picture>
+  <img src="profile/cards/trophies-dark.svg" width="100%" alt="GitHub Trophies">
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="2 commits, 0 PRs, 0 issues, 0 stars, 1 repos"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 100%"></picture>
-</p>
-
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="3 contributions in the past year. Current streak 1 days. Longest streak 1 days."></picture>
-</p>
-
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg"><img src="profile/cards/projects-heading-light.svg" width="100%" alt="Projects"></picture>
-</p>
-
-<p align="center">
-<a href="https://github.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="project-one: One sentence about what this project does. TypeScript"></picture></a>
-<a href="https://github.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="project-two: One sentence about what this project does. JavaScript"></picture></a>
-</p>
-
-<p align="center">
-<a href="https://github.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="project-three: One sentence about what this project does. CSS"></picture></a>
-<a href="https://github.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="project-four: One sentence about what this project does. HTML"></picture></a>
-</p>
-
-<p align="center">
-<a href="https://instagram.com/yourname"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg"><img src="profile/cards/link-instagram-light.svg" width="23%" alt="Instagram"></picture></a>
-<a href="https://github.com/yourname"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><img src="profile/cards/link-github-light.svg" width="23%" alt="GitHub"></picture></a>
-<a href="https://linkedin.com/in/yourname"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><img src="profile/cards/link-linkedin-light.svg" width="23%" alt="LinkedIn"></picture></a>
-<a href="mailto:you@example.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg"><img src="profile/cards/link-email-light.svg" width="23%" alt="Email"></picture></a>
-</p>
-
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main: Everything up-to-date"></picture>
+  <img src="profile/cards/activity-dark.svg" width="100%" alt="GitHub Activity Dashboard">
 </p>
