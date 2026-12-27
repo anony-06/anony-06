@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-<img src="profile/cards/activity-dark.svg" width="100%" alt="4 contributions trong năm qua, 3 commits, 0 pull requests, 0 stars, 1 repos">
+<img src="profile/cards/activity-dark.svg" width="100%" alt="8 contributions trong năm qua, 5 commits, 0 pull requests, 0 stars, 3 repos">
 </p>
 
 <p align="center">
